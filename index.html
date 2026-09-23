@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="styelsheet" href="css/style.css" type="text/css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Gerenciador de tarefas</h1>
+    </header>
+    <main>
+        <h3>Como funciona?</h3>
+        <p>
+            O formulario converte dados recebidos, que incialmente estarão em formato de array, 
+            para json e os guarda no armazenamento local da maquina, para excluir um item, 
+            o sistema coleta esse json armazenado, o converte em array e apaga o elemento correspondente ao item selecionado
+        </p>
+    </main>
+    <article>
+        <div>
+            <form>
+                <label for="desc">Descricao: <input name="desc" id="desc" type="text" required></label>
+
+                <label for="ctg">Categoria: <input name="ctg" id="ctg" type="text" required></label>
+
+                <select name="prio" id="prio" required> 
+                    <option name="disabled" selected disabled>Selecione o nivel de prioridade da tarefa</option>
+                    <option name="prio-alta" value="alta" id="prio-alta">Alta</option>
+                    <option name="prio-media" value="media" id="prio-media">Média</option>
+                    <option name="prio-baixa" value="baixa" id="prio-baixa">Baixa</option>
+                </select>
+
+                <label for="data">Prazo de realizacao: <input type="date" name="data" id="data" required></label>
+
+                <input type="submit" value="Adicionar tarefa" name="submit">
+            </form>
+        </div>
+    </article>
+    <article>
+        <h3>Lista de tarefas</h3>
+        <div id="tasks">
+
+        </div>
+    </article>
+    <footer>
+        <span>Projeto desenvolvido no curso do instituto Hardware - Bolsa Futuro Digital</span>
+    </footer>
+</body>
+</html>
