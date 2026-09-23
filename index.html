@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="styelsheet" href="css/style.css" type="text/css">
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <script src="js/script.js" defer></script>
 </head>
 <body>
@@ -20,30 +23,26 @@
         </p>
     </main>
     <article>
-        <div>
-            <form>
-                <label for="desc">Descricao: <input name="desc" id="desc" type="text" required></label>
+        <form action="processa.php">
+            <label for="desc">Descricao: <input name="desc" id="desc" type="text" placeholder="Descrição da tarefa" required></label>
 
-                <label for="ctg">Categoria: <input name="ctg" id="ctg" type="text" required></label>
+            <label for="ctg">Categoria: <input name="ctg" id="ctg" type="text" placeholder="Categoria da tarefa" required></label>
 
+            <label for="prio">Prioridade:
                 <select name="prio" id="prio" required> 
-                    <option name="disabled" selected disabled>Selecione o nivel de prioridade da tarefa</option>
-                    <option name="prio-alta" value="alta" id="prio-alta">Alta</option>
-                    <option name="prio-media" value="media" id="prio-media">Média</option>
-                    <option name="prio-baixa" value="baixa" id="prio-baixa">Baixa</option>
+                    <option name="disabled" selected disabled>Selecione o nivel de prioridade</option>
+                    <option value="alta" id="prio-alta">Alta</option>
+                    <option value="media" id="prio-media">Média</option>
+                    <option value="baixa" id="prio-baixa">Baixa</option>
                 </select>
+            </label>
 
-                <label for="data">Prazo de realizacao: <input type="date" name="data" id="data" required></label>
+            <label for="data">Prazo de realizacao: <input type="date" name="data" id="data" required></label>
 
-                <input type="submit" value="Adicionar tarefa" name="submit">
-            </form>
-        </div>
+            <input type="submit" value="Adicionar tarefa" name="submit">
+        </form>
     </article>
     <article>
-        <h3>Lista de tarefas</h3>
-        <div id="tasks">
-
-        </div>
     </article>
     <footer>
         <span>Projeto desenvolvido no curso do instituto Hardware - Bolsa Futuro Digital</span>
