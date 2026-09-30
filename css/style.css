@@ -86,24 +86,27 @@ article#tarefas{
         display: flex;
         flex-flow: row wrap;
         padding: 3%;
+        gap: 20px;
+        align-items: center;
 
         .pendente{
             box-shadow: inset 0 0 0 1px black;
         }
+        .concluida{
+            box-shadow: inset 0 0 0 3px green;
+        }
 
         .cards{
             display: flex;
-            flex-basis: 500px;
+            flex-basis: 200px;
             border-radius: 3px;
-            display: flex;
             flex-flow: column wrap;
-            flex: 1 1 0px;
+            flex-grow: 0.5;
             max-height: fit-content;
-            padding: 20px 0 20px 5px;
+            padding: 20px 10px 20px 15px;
             gap: 10px;
             div{
                 flex-flow: row wrap;
-                width: 100%;
                 span{
                     font-size: 1.1em;
                 }
@@ -145,13 +148,13 @@ article#tarefas{
 
         }
         .prioAlta{
-            background-color: red;
+            background-color: #d75c5c;
         }
         .prioMedia{
-            background-color: orange;
+            background-color: #d1a452;
         }
         .prioBaixa{
-            background-color: green;
+            background-color: #53b553;
         }
     }
 }
