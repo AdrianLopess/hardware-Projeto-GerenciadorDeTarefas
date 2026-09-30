@@ -22,8 +22,10 @@
             o sistema coleta esse json armazenado, o converte em array e apaga o elemento correspondente ao item selecionado
         </p>
     </main>
-    <article>
+    <article id="formulario">
         <form action="processa.php">
+            <label><h3>Adicionar uma tarefa</h3></label>
+
             <label for="desc">Descricao: <input name="desc" id="desc" type="text" placeholder="Descrição da tarefa" required></label>
 
             <label for="ctg">Categoria: <input name="ctg" id="ctg" type="text" placeholder="Categoria da tarefa" required></label>
@@ -42,7 +44,7 @@
             <input type="submit" value="Adicionar tarefa" name="submit">
         </form>
     </article>
-    <article>
+    <article id="tarefas">
     </article>
     <footer>
         <span>Projeto desenvolvido no curso do instituto Hardware - Bolsa Futuro Digital</span>
