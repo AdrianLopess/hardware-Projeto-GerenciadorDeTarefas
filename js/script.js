@@ -123,9 +123,7 @@ const carregaInfo = ()=>{
             mostraInfo();
             return;
         }
-        
-        mostraInfo();
-    }
+}
 const enviaInfo = (dados)=>{
         console.log(`dados ${dados}`);
         if(localStorage.getItem('dados-tarefas')){
@@ -158,7 +156,15 @@ const apagaInfo = (dados)=>{
 
 }
 const concluiTarefa = (dados)=>{
-
+    const getDados = JSON.parse(localStorage.getItem('dados-tarefas'));
+    let busca = getDados.find(element => element.id === dados.id);
+    if(busca){
+        busca.status = 'concluida';
+        console.log(getDados);
+        localStorage.setItem('dados-tarefas', JSON.stringify(getDados));
+        mostraInfo();
+        return;
+    }
 }
 carregaInfo();
 
