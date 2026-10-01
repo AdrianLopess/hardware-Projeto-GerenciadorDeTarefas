@@ -99,7 +99,9 @@ article#tarefas{
             gap: 10px;
             div{
                 flex-flow: row wrap;
+                display: flex;
                 span{
+                    display: inline-block;
                     font-size: 1.1em;
                 }
                 span:first-child{
