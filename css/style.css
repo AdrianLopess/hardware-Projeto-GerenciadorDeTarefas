@@ -82,6 +82,30 @@ article#tarefas{
     h3{
         text-align: center;
     }
+
+    #filtro{
+        display: flex;
+        flex-flow: row nowrap;
+        width: 50%;
+        place-self: center;
+        place-items: center;
+        input:not(input[type="submit"]){
+            padding-left: 5px;
+            flex-basis: 200px;
+            flex: 1;
+        }
+        select{
+            flex-grow: 0.1;
+            text-align: center;
+        }
+        input[type="submit"]{
+            place-items: center;
+            flex-grow: 0.2;
+        }
+        *{
+            flex-shrink: 1;
+        }
+    }
     #tasks{
         display: flex;
         flex-flow: row wrap;

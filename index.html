@@ -29,7 +29,15 @@
 
             <label for="desc">Descricao: <input name="desc" id="desc" type="text" placeholder="Descrição da tarefa" required></label>
 
-            <label for="ctg">Categoria: <input name="ctg" id="ctg" type="text" placeholder="Categoria da tarefa" required></label>
+            <label for="ctg">Categoria: 
+                <select required id="ctg" name="ctg">
+                    <option value="0" disabled selected>--Defina uma categoria--</option>
+                    <option value="estudos">Estudos</option>
+                    <option value="domestico">Domestico</option>
+                    <option value="trabalho">Trabalho</option>
+                    <option value="outros">Outros</option>
+                </select>
+        </label>
 
             <label for="prio">Prioridade:
                 <select name="prio" id="prio" required> 
@@ -44,8 +52,6 @@
 
             <input type="submit" value="Adicionar tarefa" name="submit">
         </form>
-    </article>
-    <article id="tarefas">
     </article>
     <footer>
         <span>Projeto desenvolvido no curso do instituto Hardware - Bolsa Futuro Digital</span>
