@@ -78,9 +78,36 @@ article#formulario{
 }
 article#tarefas{
     grid-area: article2;
+    grid-template-columns: 100%;
+    display: grid;
+    grid-template-rows: 12% 22px auto;
 
     h3{
         text-align: center;
+        align-content: center;
+    }
+
+    #filtro{
+        display: flex;
+        flex-flow: row nowrap;
+        width: 50%;
+        justify-self: center;
+        input:not(input[type="submit"]){
+            padding-left: 5px;
+            flex-basis: 200px;
+            flex: 1;
+        }
+        select{
+            flex-grow: 0.1;
+            text-align: center;
+        }
+        input[type="submit"]{
+            place-items: center;
+            flex-grow: 0.2;
+        }
+        *{
+            flex-shrink: 1;
+        }
     }
 
     #filtro{

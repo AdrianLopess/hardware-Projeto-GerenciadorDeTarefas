@@ -1,8 +1,11 @@
 
 const mostraInfo = ()=>{
-    let dados = localStorage.getItem('dados-tarefas');
+    let getDados = localStorage.getItem('dados-tarefas');
+    if(document.querySelectorAll('article')[1]){
+        document.querySelectorAll('article')[1].remove();
+    }
     
-    if( dados && JSON.parse(dados).length > 0){
+    if( getDados && JSON.parse(getDados).length > 0){
         let tarefas = document.createElement('article');
         tarefas.id="tarefas";
         document.body.insertBefore(tarefas, document.querySelector('footer'));
@@ -15,7 +18,7 @@ const mostraInfo = ()=>{
         let filter = imprimeFiltro();
 
         insert.append(h3, filter, div);
-        const getDados = JSON.parse(localStorage.getItem('dados-tarefas'));
+        getDados = JSON.parse(getDados);
 
         imprimeInfo([getDados]);
     }else{
@@ -25,9 +28,6 @@ const mostraInfo = ()=>{
 
 const carregaInfo = ()=>{
     if(localStorage.getItem("dados-tarefas")){
-        const getDados = JSON.parse(localStorage.getItem("dados-tarefas"));
-        console.log(getDados);
-
         mostraInfo();
         return;
     }else{
@@ -40,34 +40,36 @@ const carregaInfo = ()=>{
             'status': 'pendente'
         };
         localStorage.setItem('dados-tarefas', JSON.stringify([dados]));
-            mostraInfo();
-            return;
-        }
+        mostraInfo();
+        return;
+    }
 }
-const enviaInfo = (dados)=>{
-        console.log(`dados ${dados}`);
-        if(localStorage.getItem('dados-tarefas')){
-            let info = JSON.parse(localStorage.getItem("dados-tarefas"));
-            dados.id = info.length + 1;
-            info.push(dados);
+const enviaInfo = ([dados])=>{
+    if(localStorage.getItem('dados-tarefas')){
+        let info = JSON.parse(localStorage.getItem("dados-tarefas"));
+        let max = 0;
+        info.forEach(data => {
+            if(data.id > max){
+                max = data.id;
+            }
+        })
+        dados.id = max + 1;
+        info.push(dados);
 
-            localStorage.setItem('dados-tarefas', JSON.stringify(info));
-            console.log(JSON.parse(localStorage.getItem('dados-tarefas')))
-            return;
-        }
-        localStorage.setItem("dados-tarefas", JSON.stringify([dados]));
-        console.log(JSON.parse(localStorage.getItem('dados-tarefas')));
+        localStorage.setItem('dados-tarefas', JSON.stringify(info));
+        return;
+    }
+    localStorage.setItem("dados-tarefas", JSON.stringify([dados]));
     return;
 }
 
-const apagaInfo = (dados)=>{
+const apagaTarefa = (dados)=>{
     const getDados = JSON.parse(localStorage.getItem('dados-tarefas'));
     getDados.forEach((element, index) => {
         if(element.id === dados.id && element.descricao === dados.descricao && 
             element.prioridade === dados.prioridade && element.categoria === dados.categoria &&
         element.status === dados.status && element.data === dados.data){
             getDados.splice(index, 1);
-            console.log(getDados);
             localStorage.setItem('dados-tarefas', JSON.stringify(getDados));
             mostraInfo();
             return;
@@ -80,7 +82,6 @@ const concluiTarefa = (dados)=>{
     let busca = getDados.find(element => element.id === dados.id);
     if(busca){
         busca.status = 'concluida';
-        console.log(getDados);
         localStorage.setItem('dados-tarefas', JSON.stringify(getDados));
         mostraInfo();
         return;
@@ -101,8 +102,6 @@ const imprimeFiltro = ()=>{
         let filterTypeOpt = document.createElement('option');
         filterTypeOpt.textContent="---defina um categoria---";
         filterTypeOpt.value=0;
-        filterTypeOpt.disabled = true;
-        filterTypeOpt.selected = true;
         filterType.append(filterTypeOpt);
 
         filterTypeOpt = document.createElement('option');
@@ -135,12 +134,12 @@ const imprimeFiltro = ()=>{
 
         filterStatusOpt = document.createElement('option');
         filterStatusOpt.text="Concluidas";
-        filterStatusOpt.value="concluidas";
+        filterStatusOpt.value="concluida";
         filterStatus.append(filterStatusOpt);
 
         filterStatusOpt = document.createElement('option');
         filterStatusOpt.text="Pendentes";
-        filterStatusOpt.value="pendentes";
+        filterStatusOpt.value="pendente";
         filterStatus.append(filterStatusOpt);
 
         let filterButton = document.createElement('input');
@@ -157,141 +156,56 @@ const filtraItens = (filter)=>{
         'categoria': `${(filter.filterType.value).trim()}`,
         'status': `${(filter.filterStatus.value)}`
     };
-    if(dados.descricao != '' && dados.categoria != '0'){
-        console.log([dados]);
-        filtraDescCat([dados]);
-    }else if(dados.descricao != ''){
-        filtraDescCat([dados]);
-        console.log([dados.descricao]);
-    }else if(dados.categoria != '0'){
-
-        console.log([dados.categoria])
-    }else if(dados.categoria == '0' && dados.descricao == ''){
-
-    };
-
+    if(dados.descricao == '' && dados.categoria == '0' && dados.status == ''){
+        mostraInfo();
+    }else{
+        filtraDados([dados]);
+    }
+    
 }
-const filtraDescCat = (dados)=>{
+const filtraDados = (dados)=>{
     const getDados = JSON.parse(localStorage.getItem('dados-tarefas'));
-    console.log(dados);
-    if(dados.status == "todos"){
-        dados.status = "";
-    }
-    document.querySelector("#tasks").textContent="";
+    const filtros = Object.entries(dados[0]);
 
-    if((dados.descricao).trim != '' && dados.categoria != '0' && dados.status != ''){
-        getDados.forEach(element =>{
-            if(element.descricao == dados.descricao && element.categoria == dados.categoria
-            && element.status == dados.status){
-                imprimeItem([dados]);
-            }
-        })
-    }else if((dados.descricao).trim() != '' && dados.categoria == '0' && dados.status == ''){
-        getDados.forEach(element =>{
-            if(element.descricao == dados.descricao){
-                imprimeItem([dados]);
-            }
-        })
-    }else if((dados.descricao).trim == '' && dados.cateoria != '0' && dados.status == ''){
-        getDados.forEach(element =>{
-            if(element.categoria == dados.categoria){
-                imprimeItem([dados]);
-            }
-        })
-        getDados.forEach(element =>{
-            if(element.status == dados.status){
-                imprimeItem([dados]);
-            }
-        })
-    }else if((dados.dados).trim() == '' && dados.categoria == "0" && dados.status != ''){
-        
-    }
+    const filtrosPreenchidos = filtros.filter(([campo, valor]) => {
 
+        if (campo === 'descricao') {
+            return valor !== '';
+        }
 
-    /*switch (dados){
-        case (dados.descricao).trim != '':
-        case dados.categoria != '0':
-        case dados.status == '':
-            getDados.forEach(element =>{
-            switch(dados){
-                case dados.descricao == element.descricao:
-                case dados.categoria ==  element.categoria:
-                case dados.status == "":
-                    imprimeItem([dados]);
-                }
-            })
-        case (dados.descricao).trim != '':
-        case dados.categoria == '0':
-        case dados.status == '':
-            getDados.forEach(element =>{
-            switch(dados){
-                case dados.descricao == element.descricao:
-                case dados.categoria ==  element.categoria:
-                case dados.status == "":
-                    imprimeItem([dados]);
-                }
-            })
-        case (dados.descricao).trim != '':
-        case dados.categoria == '0':
-        case dados.status == 'concluida':
-            getDados.forEach(element =>{
-            switch(dados){
-                case dados.descricao == element.descricao:
-                case dados.status == element.status:
-                    imprimeItem([dados]);
-                }
-            })
-        case (dados.descricao).trim != '':
-        case dados.categoria == '0':
-        case dados.status == 'pendente':
-            getDados.forEach(element =>{
-            switch(dados){
-                case dados.descricao == element.descricao:
-                case dados.categoria ==  element.categoria:
-                case dados.status == element.status:
-                    imprimeItem([dados]);
-                }
-            })
-        case (dados.descricao).trim != '':
-        case dados.categoria == '0':
-        case dados.status == '':
-            getDados.forEach(element =>{
-            switch(dados){
-                case dados.descricao == element.descricao:
-                case dados.categoria ==  element.categoria:
-                case dados.status == "":
-                    imprimeItem([dados]);
-                }
-            })
+        if (campo === 'categoria') {
+            return valor !== '0';
+        }
+
+        if (campo === 'status') {
+            return valor !== '' && valor !== 'todos';
+        }
+
+        return false;
+    });
+
+    const filtro = getDados.filter(dado => {
+
+        return filtrosPreenchidos.every(([campo, valor]) => {
+            return dado[campo] === valor;
+        });
+
+    });
+    
+    console.log(filtrosPreenchidos);
+    document.querySelector("#tasks").textContent=""; 
+
+    filtro.forEach(dado =>{
+        imprimeItem(dado);
+    })
 
 
-    }
-    if((dados.descricao).trim() != '' && dados.categoria != "0"){
-        
-            /*if(element.descricao == dados.descricao && element.categoria == dados.categoria && dados.status == ""){
-                imprimeItem([dados]);
-            }
-    else if((dados.descricao).trim() != "" && dados.categoria == "0"){
-        getDados.forEach(element =>{
-            switch(dados){
-                case dados.descricao == element.descricao:
-                case 
-            }
-        })
-    }else if((dados.descricao).trim() == "" && dados.categoria != "0"){
-        getDados.forEach(element =>{
-            if(element.categoria == dados.categoria){
-                imprimeItem([dados]);
-            };
-        }) 
-    }*/
 
 }
 const imprimeInfo = ([dados])=>{
-    console.log(dados);
+    const div = document.querySelectorAll('article')[1].querySelector('#tasks');
+    div.textContent="";
     dados.forEach(element => {
-                let div = document.querySelectorAll('article')[1].querySelector('div');
-                div.textContent="";
                 let divItem = document.createElement('div');
                 divItem.classList.add('cards');
                 
@@ -350,23 +264,23 @@ const imprimeInfo = ([dados])=>{
                     let concluirButton = document.createElement('a');
                     concluirButton.href="#";
                     concluirButton.textContent="Concluir";
+                    concluir.classList.add('concluir');
+                    concluir.append(concluirButton);
                     concluirButton.addEventListener('click', (e)=>{
                         e.preventDefault();
                         concluiTarefa(element);
                     })
-                    concluir.classList.add('concluir');
-                    concluir.append(concluirButton);
         
                     let excluir = document.createElement('div');
                     let excluirButton = document.createElement('a');
                     excluirButton.textContent = "Excluir";
                     excluirButton.href="#";
-                    excluirButton.addEventListener('click', (e)=>{
-                        e.preventDefault();
-                        apagaInfo(element);
-                    })
                     excluir.classList.add('excluir');
                     excluir.append(excluirButton);
+                    excluirButton.addEventListener('click', (e)=>{
+                        e.preventDefault();
+                        apagaTarefa(element);
+                    })
     
                     divItem.append(concluir, excluir);
                 }else{
@@ -377,9 +291,9 @@ const imprimeInfo = ([dados])=>{
                 div.append(divItem);
         })
 }
-const imprimeItem = ([element])=>{
-    let div = document.querySelectorAll('article')[1].querySelector('div');
-    div.textContent="";
+const imprimeItem = (element)=>{
+    console.log(element)
+    let div = document.querySelectorAll('article')[1].querySelector('#tasks');
     let divItem = document.createElement('div');
     divItem.classList.add('cards');
     
@@ -438,23 +352,23 @@ const imprimeItem = ([element])=>{
         let concluirButton = document.createElement('a');
         concluirButton.href="#";
         concluirButton.textContent="Concluir";
+        concluir.classList.add('concluir');
+        concluir.append(concluirButton);
         concluirButton.addEventListener('click', (e)=>{
             e.preventDefault();
             concluiTarefa(element);
         })
-        concluir.classList.add('concluir');
-        concluir.append(concluirButton);
 
         let excluir = document.createElement('div');
         let excluirButton = document.createElement('a');
         excluirButton.textContent = "Excluir";
         excluirButton.href="#";
-        excluirButton.addEventListener('click', (e)=>{
-            e.preventDefault();
-            apagaInfo(element);
-        })
         excluir.classList.add('excluir');
         excluir.append(excluirButton);
+        excluirButton.addEventListener('click', (e)=>{
+            e.preventDefault();
+            apagaTarefa(element);
+        })
 
         divItem.append(concluir, excluir);
     }else{
@@ -464,13 +378,6 @@ const imprimeItem = ([element])=>{
 
     div.append(divItem);
 }
-carregaInfo();
-
-document.forms[1].addEventListener('submit', (e)=>{
-    e.preventDefault();
-    filtraItens(document.forms[1]);
-})
-
 document.forms[0].addEventListener('submit', (e)=>{
     e.preventDefault();
     const formInput = {
@@ -480,10 +387,16 @@ document.forms[0].addEventListener('submit', (e)=>{
         'data': `${document.forms[0].data.value}`,
         'status': `pendente`
     }
-    console.log(formInput);
-    
-    enviaInfo(formInput);
+    enviaInfo([formInput]);
     carregaInfo();
-
-
+    
+    
 })
+
+carregaInfo(); 
+if(document.forms[1]){
+    document.forms[1].addEventListener('submit', (e)=>{
+        e.preventDefault();
+        filtraItens(document.forms[1]);
+    })
+}
