@@ -226,6 +226,7 @@ export const imprimeInfo = ([dados])=>{
                 div.append(divItem);
         })
     imprimeAside(contaTotais, contaPendentes, contaConcluidas);
+    imprimeGrafico(contaTotais, contaPendentes, contaConcluidas);
 }
 export const imprimeItem = (element)=>{
     console.log(element)
@@ -364,3 +365,98 @@ export const imprimeAside = (totais, pendentes, concluidas)=>{
     document.body.insertBefore(aside, document.querySelector('footer'));
 
 }
+export const imprimeGrafico = (totais, pendentes, concluidas) => {
+    const aside = document.querySelector('aside');
+    if (!aside) {
+        return;
+    }
+
+    const grafico = document.createElement('div');
+    grafico.id = "grafico";
+    document.querySelector('aside').append(grafico);
+
+    const graficoPizza = document.createElement('canvas');
+    graficoPizza.id = "graficoPizza";
+    graficoPizza.width = 250;
+    graficoPizza.height = 250;
+    grafico.append(graficoPizza);
+
+    const canvas = document.querySelector("#graficoPizza");
+    const ctx = canvas.getContext("2d");
+
+    const porcentagemConcluidas = concluidas / totais;
+    const porcentagemPendentes = pendentes / totais;
+
+    const centroX = canvas.width / 2;
+    const centroY = canvas.height / 2;
+    const raio = 80;
+
+    const anguloInicial = -Math.PI / 2;
+
+    const anguloConcluidas =
+        porcentagemConcluidas * 2 * Math.PI;
+
+    const anguloPendentes =
+        porcentagemPendentes * 2 * Math.PI;
+
+    // Espessura da rosca
+    ctx.lineWidth = 30;
+
+    // Concluídas
+    ctx.beginPath();
+    ctx.arc(
+        centroX,
+        centroY,
+        raio,
+        anguloInicial,
+        anguloInicial + anguloConcluidas
+    );
+
+    ctx.strokeStyle = "#53b553";
+    ctx.stroke();
+
+    // Pendentes
+    ctx.beginPath();
+    ctx.arc(
+        centroX,
+        centroY,
+        raio,
+        anguloInicial + anguloConcluidas,
+        anguloInicial + anguloConcluidas + anguloPendentes
+    );
+
+    ctx.strokeStyle = "#d75c5c";
+    ctx.stroke();
+
+
+    const legenda = document.createElement("div");
+    legenda.id = "legendaGrafico";
+
+    const legendaConcluidas = document.createElement("div");
+    legendaConcluidas.classList.add("itemLegenda");
+
+    const corConcluidas = document.createElement("span");
+    corConcluidas.classList.add("corLegenda", "corConcluidas");
+
+    const textoConcluidas = document.createElement("span");
+    textoConcluidas.textContent = `Concluídas: ${concluidas}`;
+
+    legendaConcluidas.append(corConcluidas, textoConcluidas);
+
+
+    const legendaPendentes = document.createElement("div");
+    legendaPendentes.classList.add("itemLegenda");
+
+    const corPendentes = document.createElement("span");
+    corPendentes.classList.add("corLegenda", "corPendentes");
+
+    const textoPendentes = document.createElement("span");
+    textoPendentes.textContent = `Pendentes: ${pendentes}`;
+
+    legendaPendentes.append(corPendentes, textoPendentes);
+
+    legenda.append(legendaConcluidas, legendaPendentes);
+
+    grafico.append(legenda);
+
+};

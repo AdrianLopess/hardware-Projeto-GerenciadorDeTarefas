@@ -6,8 +6,8 @@
 }
 body{
     display: grid;
-    grid-template-columns: 4fr 1fr;
-    grid-template-rows: 5% 10% 30% auto 5%;
+    grid-template-columns: minmax(0,4fr) minmax(0,1fr);
+    grid-template-rows: auto auto auto auto auto;
     grid-template-areas: 
                     'header header'
                      'main main' 
@@ -17,8 +17,6 @@ body{
     padding: 10px 0 0 0;
     gap: 20px;
     min-height: calc(100vh/1);
-    max-height: fit-content;
-    width: calc(100vw/1);
 }
 header{
     grid-area: header;
@@ -84,7 +82,7 @@ article#tarefas{
     grid-area: article2;
     grid-template-columns: 100%;
     display: grid;
-    grid-template-rows: 12% 22px auto;
+    grid-template-rows: auto auto auto;
 
     h3{
         text-align: center;
@@ -125,7 +123,8 @@ article#tarefas{
             border-radius: 3px;
             flex-flow: column wrap;
             flex-grow: 0.5;
-            max-height: fit-content;
+            min-height: 0;
+            max-height: 100%;
             padding: 20px 10px 20px 15px;
             gap: 10px;
             div{
@@ -174,17 +173,17 @@ article#tarefas{
 
         }
         .prioAlta{
-            background-color: #d75c5c;
+            background-color: rgb(245, 195, 104);
         }
         .prioMedia{
-            background-color: #d1a452;
+            background-color: rgb(250, 250, 138);
         }
         .prioBaixa{
-            background-color: #53b553;
+            background-color: rgb(227, 255, 216);
         }
 
         .pendente{
-            box-shadow: inset 0 0 0 1px black;
+            box-shadow: inset 0 0 0 3px rgb(241, 42, 42);
         }
         .concluida{
             box-shadow: inset 0 0 0 3px green;
@@ -220,5 +219,38 @@ aside {
     div{
         display: flex;
         justify-content: space-between;
+    }
+    #grafico {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    }
+
+    #legendaGrafico {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .itemLegenda {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .corLegenda {
+        width: 15px;
+        height: 15px;
+        display: inline-block;
+        border-radius: 3px;
+    }
+
+    .corConcluidas {
+        background-color: #53b553;
+    }
+
+    .corPendentes {
+        background-color: #d75c5c;
     }
 }
