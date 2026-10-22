@@ -1,121 +1,74 @@
-import { imprimeFiltro, imprimeInfo, imprimeItem, imprimeAside, filtraItens } from "./itens.js";
-export const mostraInfo = ()=>{
-    let getDados = localStorage.getItem('dados-tarefas');
-    if(document.querySelectorAll('article')[1]){
-        document.querySelectorAll('article')[1].remove();
-    }
-    
-    if( getDados && JSON.parse(getDados).length > 0){
-        let tarefas = document.createElement('article');
-        tarefas.id="tarefas";
-        document.body.insertBefore(tarefas, document.querySelector('footer'));
-        let insert = document.querySelectorAll('article')[1];
-        insert.textContent= "";
-        let h3 = document.createElement('h3');
-        h3.textContent = 'Lista de tarefas';
-        let div = document.createElement('div');
-        div.id="tasks";
-        let filter = imprimeFiltro();
-        document.body.classList.add('bodyComAside');
+const criaPagina = () => {
+    const header = document.createElement('header');
+    const main = document.createElement('main');
+    const article = document.createElement('article');
+    const footer = document.createElement('footer');
+    document.body.append(header, main, article, footer);
 
-        insert.append(h3, filter, div);
-        getDados = JSON.parse(getDados);
+    const formulario = document.createElement('form');
+    formulario.id = "formulario";
+    let formH3 = document.createElement("h3");
+    formH3.textContent = "Dados climáticos de cidades";
+    formulario.append(formH3);
 
-        imprimeInfo([getDados]);
-    }else{
-        if(document.body.classList.contains('bodyComAside')){
-            document.body.classList.remove('bodyComAside');
-        }
-        if(document.querySelector('aside')){
-            document.querySelector('aside').remove();
-        }
-        return;
-    }
+    let formLabel = document.createElement('label');
+    formLabel.textContent = "Nome da cidade: "
+    let formInput = document.createElement("input");
+    formInput.type = "text";
+    formInput.required = true;
+    formInput.name = "cidade";
+    formInput.id = "cidade";
+    formInput.placeholder = "cidade a ser pesquisada";
+    formLabel.append(formInput);
+    formulario.append(formLabel);
+
+    let formButton = document.createElement("input");
+    formButton.type = "submit";
+    formButton.value = "Buscar";
+    formButton.name = "formButton";
+    formulario.append(formButton);
+
+    main.append(formulario);
+
+    let item = document.createElement('h1');
+    item.textContent = "Navegador Meteorológico";
+    header.append(item);
+
+    formulario.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const resultado = buscarCidade(formulario.cidade.value);
+        console.log(resultado);
+    })
 }
-
-export const carregaInfo = ()=>{
-    if(localStorage.getItem("dados-tarefas")){
-        mostraInfo();
-        return;
-    }else{
-        let dados = {
-            'id': 1,
-            'descricao': 'fazer o projeto de front',
-            'categoria': 'estudos',
-            'prioridade': 'alta',
-            'data': '28-09-2026',
-            'status': 'pendente'
-        };
-        localStorage.setItem('dados-tarefas', JSON.stringify([dados]));
-        mostraInfo();
-        return;
-    }
-}
-export const enviaInfo = ([dados])=>{
-    if(localStorage.getItem('dados-tarefas')){
-        let info = JSON.parse(localStorage.getItem("dados-tarefas"));
-        let max = 0;
-        info.forEach(data => {
-            if(data.id > max){
-                max = data.id;
-            }
+const buscarCidade = (nomeCidade) => {
+    const resultado = fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${nomeCidade}&count=10&language=en&format=json`)
+        .then((resposta) => {
+            if (!resposta.ok) {
+                throw new Error(`Erro HTTP: ${resposta.status}`);
+            };
+            return resposta.json();
         })
-        dados.id = max + 1;
-        info.push(dados);
+        .then((dados) => {
+            const locais = dados.results || [];
 
-        localStorage.setItem('dados-tarefas', JSON.stringify(info));
-        return;
-    }
-    localStorage.setItem("dados-tarefas", JSON.stringify([dados]));
-    return;
-}
-
-export const apagaTarefa = (dados)=>{
-    const getDados = JSON.parse(localStorage.getItem('dados-tarefas'));
-    getDados.forEach((element, index) => {
-        if(element.id === dados.id && element.descricao === dados.descricao && 
-            element.prioridade === dados.prioridade && element.categoria === dados.categoria &&
-        element.status === dados.status && element.data === dados.data){
-            getDados.splice(index, 1);
-            localStorage.setItem('dados-tarefas', JSON.stringify(getDados));
-            mostraInfo();
-            return;
-        }
-    });
-
-}
-export const concluiTarefa = (dados)=>{
-    const getDados = JSON.parse(localStorage.getItem('dados-tarefas'));
-    let busca = getDados.find(element => element.id === dados.id);
-    if(busca){
-        busca.status = 'concluida';
-        localStorage.setItem('dados-tarefas', JSON.stringify(getDados));
-        mostraInfo();
-        return;
-    }
-}
-
-export const gerenciador = ()=>{
-    document.forms[0].addEventListener('submit', (e)=>{
-    e.preventDefault();
-    const formInput = {
-        'descricao': `${document.forms[0].desc.value}`,
-        'categoria': `${document.forms[0].ctg.value}`,
-        'prioridade': `${document.forms[0].prio.value}`,
-        'data': `${document.forms[0].data.value}`,
-        'status': `pendente`
-    }
-    enviaInfo([formInput]);
-    carregaInfo();
-    
-    
-})
-}
-export const formulario = ()=>{
-        if(document.forms[1]){
-        document.forms[1].addEventListener('submit', (e)=>{
-            e.preventDefault();
-            filtraItens(document.forms[1]);
+            const ocorrencias = locais.length === 0 ? 'Nenhuma ocorrencia encontrada' : `${locais.length} ocorrencia(s) encontradas(s)`;
+            console.log(ocorrencias);
+            locais.forEach((local) => {
+                const partes = [local.name, local.admin2, local.admin1, local.country].filter(Boolean);
+                console.log(`${partes.join(", ")} (lat: ${local.latitude}, lon: ${local.longitude})`);
+            });
         })
-    }
+        .catch((erro) => {
+            console.error(erro);
+            console.log('ERRO NA BUSCA');
+        })
+        .finally(() => {
+            console.log('todas as promises foram cumpridas');
+        });
+    console.log(resultado);
+    return resultado;
 }
+
+criaPagina();
+
+
