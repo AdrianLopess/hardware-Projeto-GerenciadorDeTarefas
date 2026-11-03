@@ -1,4 +1,4 @@
-import { imprimeFiltro, imprimeInfo, imprimeItem, imprimeAside, filtraItens } from "./itens.js";
+import { imprimeFiltro, imprimeInfo, filtraItens } from "./itens.js";
 export const mostraInfo = ()=>{
     let getDados = localStorage.getItem('dados-tarefas');
     if(document.querySelectorAll('article')[1]){
